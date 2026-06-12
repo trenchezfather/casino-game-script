@@ -25,6 +25,10 @@
         sessionStorage.setItem('sessionId', parseInt(Math.random() * 1000000));
     }
 
+	
+	window.APP_BASE_URL = "{{ url('/') }}";
+	window.APP_BASE_ORIGIN = "{{ request()->getSchemeAndHttpHost() }}";
+
 	var serverConfig;
     var  serverString;
     var XmlHttpRequest = new XMLHttpRequest();
@@ -54,6 +58,7 @@
 				sslHost: sslHost,
 				tcpHost: serverConfig.host_ws,
 				tcpPort: serverConfig.port,
+								appBaseUrl: window.APP_BASE_URL,
 				sessionKey: "41be9e65e0ff03a65e8c93576bf61130",
 				lang: "en",
 				gameIdentificationNumber: "550"
